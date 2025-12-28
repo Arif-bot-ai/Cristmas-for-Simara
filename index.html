@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<title>Simarə üçün ❤️</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000814;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+  }
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 50px 20px 150px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  h1 {
+    font-size: 3em;
+    animation: glow 2s infinite;
+  }
+  .name {
+    font-size: 2.6em;
+    color: pink;
+    margin: 10px 0 25px;
+  }
+  button {
+    padding: 14px 34px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    background: pink;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: hotpink;
+    color: white;
+    transform: scale(1.05);
+  }
+  .surprise {
+    margin-top: 50px;
+    font-size: 1.35em;
+    line-height: 1.8;
+    color: #ffd6ff;
+    white-space: pre-wrap;
+    display: none;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+  }
+  .cursor {
+    display: inline-block;
+    animation: blink 1s infinite;
+  }
+  .final {
+    margin-top: 40px;
+    font-size: 2em;
+    color: #fff;
+    animation: glow 2s infinite;
+  }
+  /* Qar, ürək, ulduz, atəşfəşanlıq */
+  .heart, .snow {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .heart { color: red; font-size: 22px; animation: fall linear forwards; }
+  .snow { color: white; font-size: 14px; animation: fall linear forwards; }
+  .star {
+    position: fixed;
+    color: #fff;
+    font-size: 2px;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .firework {
+    position: fixed;
+    font-size: 20px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes fall { to { transform: translateY(110vh); opacity: 0; } }
+  @keyframes glow { 0% { text-shadow: 0 0 6px pink; } 50% { text-shadow: 0 0 22px hotpink; } 100% { text-shadow: 0 0 6px pink; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @media (max-width: 600px) {
+    h1 { font-size: 2.2em; }
+    .name { font-size: 2em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎄 Yeni İl Mübarək 🎄</h1>
+  <div class="name">Simarə ❤️</div>
+  <button onclick="startSurprise()">🎁 Sürprizi aç</button>
+  <div class="surprise" id="textBox"></div>
+</div>
+
+<audio id="music" loop>
+  <source src="jinglebells3.mp3" type="audio/mpeg" />
+  Sizin brauzer audio elementini dəstəkləmir.
+</audio>
+
+<script>
+  /* Qar və ürəklər */
+  function drop(symbol, className, min, max, time) {
+    const el = document.createElement("div");
+    el.className = className;
+    el.innerHTML = symbol;
+    el.style.left = Math.random() * window.innerWidth + "px";
+    el.style.animationDuration = (min + Math.random() * max) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), time);
+  }
+  setInterval(() => drop("❤️", "heart", 3, 3, 6000), 500);
+  setInterval(() => drop("❄️", "snow", 4, 4, 8000), 300);
+
+  /* Ulduzlu səma */
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "⭐";
+    star.style.top = Math.random() * window.innerHeight + "px";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.opacity = Math.random();
+    star.style.fontSize = (Math.random() * 3 + 1) + "px";
+    document.body.appendChild(star);
+  }
+
+  /* Atəşfəşanlıq */
+  function firework() {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.innerHTML = "🎆";
+    fw.style.left = Math.random() * window.innerWidth + "px";
+    fw.style.top = Math.random() * window.innerHeight / 2 + "px";
+    fw.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1500);
+  }
+  setInterval(firework, 1500);
+
+  /* Musiqi fade-in */
+  const music = document.getElementById("music");
+  music.volume = 0;
+  function fadeInMusic() {
+    let v = 0;
+    const fade = setInterval(() => {
+      v += 0.02;
+      if (v >= 1) {
+        music.volume = 1;
+        clearInterval(fade);
+      }
+      music.volume = v;
+    }, 200);
+  }
+
+  /* Typing effekti */
+  const message =
+    `✨ Əziz Simarə ❤️
+
+Yeni il həyatına yeni ümidlər,
+yeni arzular və çoxlu gözəl anlar gətirsin 🎄
+
+Hər günün sevinc dolu olsun,
+gülüşün heç vaxt üzündən əskik olmasın ✨
+
+Qoy bu il bütün istəklərin gerçəkləşsin,
+ürəyin həmişə rahat, günlərin işıqlı olsun ☀️
+
+Bu kiçik sürpriz sənin üçün hazırlandı,
+çünki sən həqiqətən çox özəlsən 💖
+
+✨ Yeni ilin mübarək, Simarə ✨`;
+
+  let index = 0;
+  function typeText() {
+    const box = document.getElementById("textBox");
+    if (index < message.length) {
+      box.innerHTML = message.substring(0, index) + "<span class='cursor'>|</span>";
+      index++;
+      setTimeout(typeText, 40);
+    } else {
+      box.innerHTML += "\n\n<div class='final'>✨ 2026 ✨</div>";
+    }
+  }
+
+  function startSurprise() {
+    const box = document.getElementById("textBox");
+    box.style.display = "block";
+
+    music.muted = false;
+    music.play().catch(e => console.log("Səs səslənmədi:", e));
+
+    fadeInMusic();
+    typeText();
+  }
+</script>
+
+</body>
+</html>
